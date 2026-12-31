@@ -1,0 +1,22 @@
+<?php
+include "db.php";
+
+$username = "admin";
+$password = password_hash("123456", PASSWORD_DEFAULT);
+
+$stmt = $conn->prepare(
+    "INSERT INTO users (username, password) VALUES (?, ?)"
+);
+$stmt->bind_param("ss", $username, $password);
+
+if ($stmt->execute()) {
+    echo "تم إنشاء حساب المسؤول بنجاح";
+} else {
+    echo "الحساب موجود مسبقاً أو حدث خطأ";
+}
+?>
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    password VARCHAR(255) NOT NULL
+);
